@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 1. Khái quát về cơ khí chế tạo – Công nghệ 11</title>
+<meta name="claude:search" content="Bài giảng tương tác Bài 1 Khái quát về cơ khí chế tạo, Công nghệ 11. Học sinh đọc khái niệm, vai trò, đặc điểm, quy trình chế tạo cơ khí, lật thẻ, làm câu đúng sai, sắp xếp quy trình và trắc nghiệm có chấm điểm.">
+<style>
+  :root { --chinh:#0d47a1; --phu2:#1976d2; --nen:#f3f6fa; --chu:#1f2933; --mo:#62707f; --vien:#e3e9f0;
+          --xanh:#1b7a3a; --xanhnen:#e3f6e8; --do:#c62828; --donen:#fdecea; --vang:#fff7e0; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--nen); color:var(--chu); line-height:1.6; font-size:17px; }
+  #tiendo { position:fixed; top:0; left:0; height:4px; background:#ffb300; width:0; z-index:20; transition:width .1s; }
+  .thanh { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--vien); display:flex; align-items:center; gap:8px; padding:8px 12px; }
+  .thanh a.ve { text-decoration:none; color:var(--chinh); font-weight:600; white-space:nowrap; }
+  .thanh nav { display:flex; gap:6px; overflow-x:auto; margin-left:auto; scrollbar-width:none; }
+  .thanh nav a { flex:none; text-decoration:none; font-size:.85rem; color:var(--mo); background:var(--nen); padding:4px 10px; border-radius:14px; }
+  header { background:linear-gradient(135deg,var(--chinh),var(--phu2)); color:#fff; padding:28px 16px 24px; text-align:center; }
+  header .chuong { opacity:.9; font-size:.95rem; }
+  header h1 { margin:6px 0 0; font-size:1.6rem; }
+  main { max-width:860px; margin:0 auto; padding:16px; }
+  section { background:#fff; border-radius:14px; padding:18px 18px 20px; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,.07); scroll-margin-top:60px; }
+  h2 { margin:0 0 12px; font-size:1.25rem; color:var(--chinh); display:flex; gap:10px; align-items:center; }
+  h2 .so { flex:none; width:32px; height:32px; border-radius:9px; background:#e8f0fb; display:grid; place-items:center; font-size:1rem; }
+  h3 { font-size:1.05rem; margin:18px 0 8px; }
+  .muctieu li { margin-bottom:4px; }
+  .hop { border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .hop.dn { background:#eaf2fd; border-left:5px solid var(--phu2); }
+  .hop.hoi { background:var(--vang); border-left:5px solid #f0a500; }
+  .hop.nghe { background:#f3ecfb; border-left:5px solid #7b3fbf; }
+  .hop b.nhan { display:block; margin-bottom:4px; }
+  button { font:inherit; cursor:pointer; }
+  .nut { background:var(--chinh); color:#fff; border:none; border-radius:9px; padding:9px 16px; }
+  .nut.phu { background:#e8f0fb; color:var(--chinh); }
+  .an { display:none; }
+  .hien { display:block; animation:mo .25s ease; }
+  @keyframes mo { from { opacity:0; transform:translateY(-4px);} to { opacity:1; transform:none; } }
+
+  /* Thẻ lật vai trò */
+  .luoi { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; }
+  .the { perspective:800px; height:150px; }
+  .the .trong { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; cursor:pointer; }
+  .the.lat .trong { transform:rotateY(180deg); }
+  .mat { position:absolute; inset:0; backface-visibility:hidden; border-radius:12px; padding:12px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; border:1px solid var(--vien); }
+  .mat.truoc { background:#f7faff; }
+  .mat.truoc .icon { font-size:2.2rem; }
+  .mat.truoc .goi { font-size:.78rem; color:var(--mo); margin-top:4px; }
+  .mat.sau { background:#0d47a1; color:#fff; transform:rotateY(180deg); font-size:.9rem; }
+
+  /* Đặc điểm */
+  .dacdiem { display:grid; gap:10px; }
+  .dd { display:flex; gap:12px; align-items:flex-start; border:1px solid var(--vien); border-radius:12px; padding:12px; }
+  .dd .icon { font-size:1.8rem; flex:none; }
+
+  /* Quy trình */
+  .quytrinh { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:10px 0; }
+  .buoc { flex:1 1 120px; background:#f7faff; border:2px solid #cfe0f7; border-radius:12px; padding:10px 8px; text-align:center; cursor:pointer; position:relative; }
+  .buoc .stt { display:inline-block; width:24px; height:24px; border-radius:50%; background:var(--chinh); color:#fff; font-size:.8rem; line-height:24px; margin-bottom:4px; }
+  .buoc .ten { font-weight:600; font-size:.92rem; }
+  .buoc.chon { border-color:#ffb300; background:#fff8e1; }
+  .mui { align-self:center; color:#9aa5b1; font-size:1.3rem; }
+  #giaithich { min-height:70px; }
+
+  /* Trò chơi sắp xếp */
+  .kho, .dich { display:flex; flex-wrap:wrap; gap:8px; min-height:52px; padding:8px; border-radius:10px; }
+  .kho { background:var(--nen); }
+  .dich { border:2px dashed #b9c6d6; }
+  .manh { background:#fff; border:1px solid #b9c6d6; border-radius:8px; padding:8px 12px; }
+  .dich .manh { background:#e8f0fb; border-color:var(--phu2); }
+  .kq { margin-top:8px; font-weight:600; }
+  .kq.dung { color:var(--xanh); } .kq.sai { color:var(--do); }
+
+  /* Đúng / sai */
+  .ds { display:flex; gap:10px; align-items:center; justify-content:space-between; border:1px solid var(--vien); border-radius:10px; padding:10px 12px; margin-bottom:8px; flex-wrap:wrap; }
+  .ds .cau { flex:1 1 260px; }
+  .ds .chon2 button { border:1px solid #b9c6d6; background:#fff; border-radius:8px; padding:6px 14px; margin-left:4px; }
+  .ds.ok { background:var(--xanhnen); border-color:#9fd8b0; }
+  .ds.no { background:var(--donen); border-color:#f2b4ae; }
+  .ds .gt { flex-basis:100%; font-size:.9rem; color:var(--mo); }
+
+  /* Trắc nghiệm */
+  .tn { border:1px solid var(--vien); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .tn .de { font-weight:600; margin-bottom:8px; }
+  .tn .pa { display:block; width:100%; text-align:left; background:#fff; border:1px solid #c9d3de; border-radius:9px; padding:9px 12px; margin:6px 0; }
+  .tn .pa:hover:not(:disabled) { background:#f3f8ff; }
+  .tn .pa.dung { background:var(--xanhnen); border-color:var(--xanh); color:var(--xanh); font-weight:600; }
+  .tn .pa.sai { background:var(--donen); border-color:var(--do); color:var(--do); }
+  .tn .gt { font-size:.92rem; color:var(--mo); margin-top:6px; }
+  .diem { position:sticky; bottom:10px; text-align:center; }
+  .diem span { display:inline-block; background:#1f2933; color:#fff; padding:8px 18px; border-radius:20px; box-shadow:0 3px 10px rgba(0,0,0,.2); }
+
+  textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px solid #c9d3de; border-radius:10px; }
+  .ghinho li { margin-bottom:6px; }
+  .cuoi { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:20px 0 40px; }
+  .cuoi a { text-decoration:none; }
+  @media (max-width:520px){ body{font-size:16px;} .mui{display:none;} .thanh nav{display:none;} }
+</style>
+</head>
+<body>
+<div id="tiendo"></div>
+
+<div class="thanh">
+  <a class="ve" href="../index.html">← Mục lục</a>
+  <nav>
+    <a href="#khoidong">Khởi động</a><a href="#khainiem">Khái niệm</a><a href="#dacdiem">Đặc điểm</a>
+    <a href="#quytrinh">Quy trình</a><a href="#luyentap">Luyện tập</a><a href="#vandung">Vận dụng</a>
+  </nav>
+</div>
+
+<header>
+  <div class="chuong">Chương I. Giới thiệu chung về cơ khí chế tạo</div>
+  <h1>Bài 1. Khái quát về cơ khí chế tạo</h1>
+</header>
+
+<main>
+
+<section>
+  <h2><span class="so">🎯</span>Sau bài này, em sẽ</h2>
+  <ul class="muctieu">
+    <li>Trình bày được <b>khái niệm</b> và <b>vai trò</b> của cơ khí chế tạo.</li>
+    <li>Nêu được các <b>đặc điểm</b> của cơ khí chế tạo.</li>
+    <li>Mô tả được các <b>bước cơ bản</b> trong quy trình chế tạo cơ khí.</li>
+  </ul>
+</section>
+
+<section id="khoidong">
+  <h2><span class="so">💡</span>Khởi động</h2>
+  <p>Hãy nhìn quanh em: chiếc xe đạp, cái kéo, quạt điện, máy bơm nước, máy cày ngoài đồng... Tất cả đều có các bộ phận bằng kim loại được <b>cắt, khoan, hàn, lắp ráp</b> rất chính xác.</p>
+  <div class="hop hoi">
+    <b class="nhan">❓ Câu hỏi</b>
+    Theo em, những đồ vật đó được làm ra như thế nào? Ngành nào tạo ra máy móc để làm ra chúng?
+    <div style="margin-top:8px"><button class="nut phu" onclick="hienAn('goiy0',this)">Xem gợi ý</button></div>
+    <div id="goiy0" class="an" style="margin-top:8px">Chúng được tạo ra nhờ <b>cơ khí chế tạo</b>, ngành làm ra máy móc, thiết bị, dụng cụ cho mọi lĩnh vực của đời sống và sản xuất.</div>
+  </div>
+</section>
+
+<section id="khainiem">
+  <h2><span class="so">I</span>Khái niệm và vai trò của cơ khí chế tạo</h2>
+  <h3>1. Khái niệm</h3>
+  <div class="hop dn">
+    <b class="nhan">📘 Ghi nhớ</b>
+    <b>Cơ khí chế tạo</b> là lĩnh vực <b>thiết kế, chế tạo, vận hành, bảo dưỡng và sửa chữa</b> các loại máy móc, thiết bị, dụng cụ và đồ dùng.
+  </div>
+  <p>Sản phẩm của cơ khí chế tạo có thể là một <b>chi tiết máy</b> (bu lông, bánh răng), một <b>cụm máy</b> (hộp số) hoặc một <b>máy hoàn chỉnh</b> (máy tiện, máy xúc).</p>
+
+  <h3>2. Vai trò <small style="color:var(--mo);font-weight:400">(chạm vào từng thẻ để lật)</small></h3>
+  <div class="luoi">
+    <div class="the" onclick="this.classList.toggle('lat')"><div class="trong">
+      <div class="mat truoc"><div class="icon">🌾</div><b>Nông nghiệp</b><div class="goi">Chạm để lật</div></div>
+      <div class="mat sau">Máy cày, máy gặt đập liên hợp, máy bơm, máy sấy nông sản...</div></div></div>
+    <div class="the" onclick="this.classList.toggle('lat')"><div class="trong">
+      <div class="mat truoc"><div class="icon">🚆</div><b>Giao thông</b><div class="goi">Chạm để lật</div></div>
+      <div class="mat sau">Ô tô, đầu kéo, tàu hoả, đường ray, kết cấu thép của cầu...</div></div></div>
+    <div class="the" onclick="this.classList.toggle('lat')"><div class="trong">
+      <div class="mat truoc"><div class="icon">🏥</div><b>Y tế</b><div class="goi">Chạm để lật</div></div>
+      <div class="mat sau">Dao mổ, bơm kim tiêm, nẹp và vít xương, giường bệnh...</div></div></div>
+    <div class="the" onclick="this.classList.toggle('lat')"><div class="trong">
+      <div class="mat truoc"><div class="icon">🏗️</div><b>Xây dựng, công nghiệp</b><div class="goi">Chạm để lật</div></div>
+      <div class="mat sau">Máy xúc, cần trục, giàn khoan dầu khí, máy phát điện, máy dệt...</div></div></div>
+    <div class="the" onclick="this.classList.toggle('lat')"><div class="trong">
+      <div class="mat truoc"><div class="icon">🏠</div><b>Đời sống gia đình</b><div class="goi">Chạm để lật</div></div>
+      <div class="mat sau">Máy xay sinh tố, máy giặt, tủ lạnh, quạt điện, xe máy...</div></div></div>
+  </div>
+  <div class="hop dn">
+    <b class="nhan">📘 Ghi nhớ: Vai trò của cơ khí chế tạo</b>
+    <ul style="margin:4px 0 0;padding-left:20px">
+      <li>Tạo ra máy móc, thiết bị cho <b>tất cả các ngành</b>, từ đó thúc đẩy các ngành khác phát triển.</li>
+      <li><b>Giảm sức lao động</b>, thay thế lao động thủ công, <b>tăng năng suất</b> và chất lượng sản phẩm.</li>
+      <li>Làm ra đồ dùng giúp cuộc sống con người <b>tiện nghi, an toàn</b> hơn.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="dacdiem">
+  <h2><span class="so">II</span>Đặc điểm của cơ khí chế tạo</h2>
+  <div class="dacdiem">
+    <div class="dd"><div class="icon">📐</div><div><b>Sản xuất theo hồ sơ kĩ thuật.</b> Mọi sản phẩm đều được làm dựa trên bản vẽ kĩ thuật và quy trình gia công đã lập sẵn.</div></div>
+    <div class="dd"><div class="icon">⚙️</div><div><b>Thiết bị chủ yếu là máy công cụ</b> như máy tiện, máy phay, máy khoan, máy mài, máy hàn, máy CNC...</div></div>
+    <div class="dd"><div class="icon">🔩</div><div><b>Vật liệu chủ yếu là kim loại</b> (thép, gang, nhôm, đồng...), ngoài ra còn dùng chất dẻo, cao su, composite...</div></div>
+    <div class="dd"><div class="icon">✅</div><div><b>Quy trình chặt chẽ, kiểm soát kĩ thuật nghiêm ngặt</b> để sản phẩm đúng kích thước, đủ độ bền và an toàn khi sử dụng.</div></div>
+  </div>
+
+  <h3>✍️ Em hãy chọn Đúng hay Sai</h3>
+  <div id="dungsai"></div>
+</section>
+
+<section id="quytrinh">
+  <h2><span class="so">III</span>Quy trình chế tạo cơ khí</h2>
+  <p>Sản phẩm cơ khí được làm ra qua các bước nối tiếp nhau, dựa trên <b>bản vẽ kĩ thuật</b>. Chạm vào từng bước để xem giải thích:</p>
+  <div class="quytrinh" id="cacbuoc"></div>
+  <div class="hop dn" id="giaithich">👆 Chạm vào một bước ở trên.</div>
+  <div class="hop hoi">
+    <b class="nhan">❓ Bước nào quyết định việc tạo hình và độ chính xác ban đầu của chi tiết?</b>
+    <button class="nut phu" onclick="hienAn('goiy1',this)">Xem đáp án</button>
+    <div id="goiy1" class="an" style="margin-top:6px">Bước <b>chế tạo phôi</b>. Phôi tạo ra hình dạng gần đúng của chi tiết; phôi tốt thì gia công nhanh, ít hao phí và chính xác hơn.</div>
+  </div>
+
+  <h3>🧩 Thử thách: Sắp xếp quy trình chế tạo một chiếc kìm</h3>
+  <p style="margin-top:0">Chạm lần lượt các bước theo <b>đúng thứ tự</b>. Chạm vào bước đã chọn để bỏ ra.</p>
+  <div class="kho" id="kho"></div>
+  <p style="margin:8px 0 4px;color:var(--mo);font-size:.9rem">Thứ tự của em:</p>
+  <div class="dich" id="dich"></div>
+  <div style="margin-top:10px;display:flex;gap:8px">
+    <button class="nut" onclick="kiemTraSapXep()">Kiểm tra</button>
+    <button class="nut phu" onclick="taoSapXep()">Làm lại</button>
+  </div>
+  <div class="kq" id="kqsx"></div>
+
+  <div class="hop nghe">
+    <b class="nhan">👷 Kết nối nghề nghiệp: Kĩ sư chế tạo máy</b>
+    Kĩ sư chế tạo máy thiết kế sản phẩm, lập quy trình công nghệ, điều hành và giám sát việc gia công, lắp ráp tại các nhà máy cơ khí. Nghề này cần kiến thức vững về toán, vật lí, vẽ kĩ thuật và tin học (CAD/CAM).
+  </div>
+</section>
+
+<section id="luyentap">
+  <h2><span class="so">📝</span>Luyện tập</h2>
+  <p style="margin-top:0">Chọn một đáp án cho mỗi câu. Mỗi câu chỉ được chọn một lần.</p>
+  <div id="tracnghiem"></div>
+  <div class="diem"><span id="diem">Điểm: 0 / 0</span></div>
+  <div style="text-align:center;margin-top:10px"><button class="nut phu" onclick="taoTracNghiem()">Làm lại từ đầu</button></div>
+</section>
+
+<section id="vandung">
+  <h2><span class="so">🏡</span>Vận dụng</h2>
+  <p>Kể tên một số máy móc, thiết bị cơ khí em thấy ở gia đình hoặc địa phương (xưởng hàn, tiệm sửa xe, đồng ruộng...). Mỗi máy dùng để làm gì?</p>
+  <textarea id="vd" placeholder="Ví dụ: Máy cắt sắt ở xưởng hàn gần nhà: dùng để cắt thép hộp làm cửa cổng..."></textarea>
+  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+    <button class="nut phu" onclick="hienAn('goiy2',this)">Xem gợi ý</button>
+    <button class="nut phu" onclick="saoChep()">Sao chép câu trả lời</button>
+  </div>
+  <div id="goiy2" class="an hop hoi">Máy cắt kim loại, máy hàn điện, máy hàn hơi, máy khoan, máy dập, máy tiện ở xưởng sửa chữa; máy cày, máy gặt, máy bơm nước ngoài đồng...</div>
+  <p id="saochep" style="color:var(--xanh);font-size:.9rem"></p>
+</section>
+
+<section>
+  <h2><span class="so">⭐</span>Ghi nhớ</h2>
+  <ul class="ghinho">
+    <li><b>Cơ khí chế tạo</b>: thiết kế, chế tạo, vận hành, bảo dưỡng, sửa chữa máy móc, thiết bị, dụng cụ.</li>
+    <li><b>Vai trò</b>: tạo máy móc cho mọi ngành; giảm sức lao động, tăng năng suất; nâng cao chất lượng cuộc sống.</li>
+    <li><b>Đặc điểm</b>: theo hồ sơ kĩ thuật; dùng máy công cụ; vật liệu chủ yếu là kim loại; quy trình chặt chẽ.</li>
+    <li><b>Quy trình</b>: Vật liệu → Chế tạo phôi → Gia công chi tiết → Lắp ráp → Kiểm tra, hoàn thiện.</li>
+  </ul>
+</section>
+
+<div class="cuoi">
+  <a class="nut phu" href="../index.html">← Về mục lục</a>
+  <a class="nut" href="../index.html">Bài tiếp theo →</a>
+</div>
+</main>
+
+<script>
+function hienAn(id, nut){ const e=document.getElementById(id); e.classList.toggle('an'); e.classList.toggle('hien'); }
+
+/* Thanh tiến độ đọc */
+addEventListener('scroll',()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; document.getElementById('tiendo').style.width=p+'%'; });
+
+/* ---------- Đúng / Sai ---------- */
+const DS = [
+  { c:"Sản phẩm cơ khí chế tạo được làm ra dựa trên bản vẽ kĩ thuật.", d:true, g:"Bản vẽ kĩ thuật là căn cứ để chế tạo, gia công và lắp ráp." },
+  { c:"Thiết bị sản xuất chủ yếu của cơ khí chế tạo là máy tính văn phòng.", d:false, g:"Thiết bị chủ yếu là các máy công cụ: tiện, phay, khoan, hàn, CNC..." },
+  { c:"Vật liệu được dùng nhiều nhất trong cơ khí chế tạo là gỗ.", d:false, g:"Vật liệu chủ yếu là kim loại và hợp kim." },
+  { c:"Mỗi người thợ có thể tự thay đổi quy trình tuỳ thích để làm nhanh hơn.", d:false, g:"Quy trình phải được thực hiện chặt chẽ, có kiểm soát kĩ thuật." }
+];
+function taoDungSai(){
+  const k=document.getElementById('dungsai'); k.innerHTML='';
+  DS.forEach((x,i)=>{
+    const d=document.createElement('div'); d.className='ds';
+    d.innerHTML=`<div class="cau">${i+1}. ${x.c}</div><div class="chon2"><button>Đúng</button><button>Sai</button></div><div class="gt an"></div>`;
+    const [bD,bS]=d.querySelectorAll('button');
+    const xl=(chon)=>{ const ok=(chon===x.d); d.classList.remove('ok','no'); d.classList.add(ok?'ok':'no');
+      const gt=d.querySelector('.gt'); gt.className='gt'; gt.innerHTML=(ok?'✔️ Chính xác! ':'✖️ Chưa đúng. ')+x.g; };
+    bD.onclick=()=>xl(true); bS.onclick=()=>xl(false);
+    k.appendChild(d);
+  });
+}
+taoDungSai();
+
+/* ---------- Quy trình ---------- */
+const BUOC = [
+  { t:"Vật liệu", g:"Chọn và chuẩn bị vật liệu phù hợp với yêu cầu của sản phẩm (thép, gang, nhôm...). Căn cứ chọn: bản vẽ và điều kiện làm việc của chi tiết." },
+  { t:"Chế tạo phôi", g:"Tạo ra phôi có hình dạng, kích thước gần giống chi tiết bằng các phương pháp như đúc, rèn, dập, hàn, cắt. Bước này quyết định việc tạo hình và độ chính xác ban đầu." },
+  { t:"Gia công chi tiết", g:"Dùng máy công cụ (tiện, phay, khoan, mài...) cắt bỏ phần thừa của phôi để chi tiết đạt đúng hình dạng, kích thước, độ nhẵn. Có thể kèm nhiệt luyện để tăng độ cứng." },
+  { t:"Lắp ráp", g:"Ghép các chi tiết lại với nhau (bằng bu lông, đinh tán, hàn, ép...) theo bản vẽ lắp để thành cụm máy hoặc sản phẩm hoàn chỉnh." },
+  { t:"Kiểm tra, hoàn thiện", g:"Kiểm tra kích thước, chất lượng, khả năng làm việc của sản phẩm; sau đó sơn, mạ, bọc, đóng gói trước khi đưa ra sử dụng." }
+];
+(function(){
+  const k=document.getElementById('cacbuoc');
+  BUOC.forEach((b,i)=>{
+    if(i) k.insertAdjacentHTML('beforeend','<span class="mui">➜</span>');
+    const e=document.createElement('div'); e.className='buoc';
+    e.innerHTML=`<span class="stt">${i+1}</span><div class="ten">${b.t}</div>`;
+    e.onclick=()=>{ k.querySelectorAll('.buoc').forEach(x=>x.classList.remove('chon')); e.classList.add('chon');
+      document.getElementById('giaithich').innerHTML=`<b>Bước ${i+1}. ${b.t}</b><br>${b.g}`; };
+    k.appendChild(e);
+  });
+})();
+
+/* ---------- Sắp xếp quy trình làm kìm ---------- */
+const KIM = ["Chọn thép làm kìm","Rèn, dập tạo phôi hai má kìm","Phay, khoan lỗ, mài lưỡi cắt; tôi cứng","Lắp hai má kìm bằng đinh tán","Kiểm tra độ kẹp, độ cắt; bọc cán nhựa"];
+let daChon=[];
+function taoSapXep(){
+  daChon=[]; document.getElementById('kqsx').textContent=''; document.getElementById('kqsx').className='kq';
+  const tron=[...KIM].sort(()=>Math.random()-.5);
+  if(tron.join()===KIM.join()) tron.reverse();
+  const kho=document.getElementById('kho'), dich=document.getElementById('dich'); kho.innerHTML=''; dich.innerHTML='';
+  tron.forEach(t=>{ const b=document.createElement('button'); b.className='manh'; b.textContent=t;
+    b.onclick=()=>{ if(b.parentNode===kho){ dich.appendChild(b); daChon.push(t);} else { kho.appendChild(b); daChon=daChon.filter(x=>x!==t);} };
+    kho.appendChild(b); });
+}
+function kiemTraSapXep(){
+  const kq=document.getElementById('kqsx');
+  if(daChon.length<KIM.length){ kq.className='kq sai'; kq.textContent='Em hãy chọn đủ '+KIM.length+' bước nhé.'; return; }
+  const ok=daChon.every((t,i)=>t===KIM[i]);
+  kq.className='kq '+(ok?'dung':'sai');
+  kq.textContent= ok ? '🎉 Chính xác! Vật liệu → Chế tạo phôi → Gia công → Lắp ráp → Kiểm tra, hoàn thiện.'
+                     : 'Chưa đúng thứ tự. Gợi ý: phải có phôi trước rồi mới gia công, gia công xong mới lắp ráp.';
+}
+taoSapXep();
+
+/* ---------- Trắc nghiệm ---------- */
+const TN = [
+  { d:"Cơ khí chế tạo là lĩnh vực:", p:["Chỉ thiết kế máy móc","Thiết kế, chế tạo, vận hành, bảo dưỡng, sửa chữa máy móc, thiết bị","Xây dựng nhà cửa, cầu đường","Sản xuất linh kiện điện tử"], a:1, g:"Cơ khí chế tạo bao gồm cả thiết kế, chế tạo, vận hành, bảo dưỡng và sửa chữa." },
+  { d:"Vai trò nào sau đây KHÔNG phải của cơ khí chế tạo?", p:["Tạo ra máy móc cho các ngành","Giảm sức lao động của con người","Trực tiếp tạo ra lương thực, thực phẩm","Tăng năng suất lao động"], a:2, g:"Lương thực do ngành nông nghiệp tạo ra; cơ khí chế tạo làm ra máy móc phục vụ nông nghiệp." },
+  { d:"Thiết bị sản xuất chủ yếu trong cơ khí chế tạo là:", p:["Máy công cụ","Máy vi tính","Dụng cụ thủ công","Thiết bị đo điện"], a:0, g:"Máy tiện, phay, khoan, mài, CNC... đều là máy công cụ." },
+  { d:"Vật liệu được sử dụng chủ yếu trong cơ khí chế tạo là:", p:["Gỗ","Vật liệu kim loại","Gốm sứ","Vải sợi"], a:1, g:"Kim loại và hợp kim như thép, gang, nhôm, đồng." },
+  { d:"Căn cứ quan trọng nhất để chế tạo một sản phẩm cơ khí là:", p:["Kinh nghiệm của thợ","Ảnh chụp sản phẩm mẫu","Bản vẽ kĩ thuật và quy trình công nghệ","Ý kiến của khách hàng"], a:2, g:"Cơ khí chế tạo sản xuất theo hồ sơ kĩ thuật." },
+  { d:"Trong quy trình chế tạo cơ khí, bước nằm ngay sau 'Chế tạo phôi' là:", p:["Lắp ráp","Gia công chi tiết","Kiểm tra, hoàn thiện","Chuẩn bị vật liệu"], a:1, g:"Có phôi rồi mới gia công để đạt hình dạng, kích thước chính xác." },
+  { d:"Bước quyết định việc tạo hình và độ chính xác ban đầu của chi tiết là:", p:["Chế tạo phôi","Lắp ráp","Đóng gói","Sơn phủ"], a:0, g:"Phôi tạo hình dạng gần đúng của chi tiết." },
+  { d:"Ghép các chi tiết bằng bu lông, đinh tán để thành sản phẩm thuộc bước:", p:["Gia công chi tiết","Chế tạo phôi","Lắp ráp","Kiểm tra"], a:2, g:"Đó là bước lắp ráp." }
+];
+let diem=0, daLam=0;
+function capNhatDiem(){ document.getElementById('diem').textContent=`Điểm: ${diem} / ${daLam}`+(daLam===TN.length?(diem>=7?' 🏆 Xuất sắc!':diem>=5?' 👍 Khá tốt!':' 💪 Ôn lại nhé!'):''); }
+function taoTracNghiem(){
+  diem=0; daLam=0; capNhatDiem();
+  const k=document.getElementById('tracnghiem'); k.innerHTML='';
+  TN.forEach((q,i)=>{
+    const d=document.createElement('div'); d.className='tn';
+    d.innerHTML=`<div class="de">Câu ${i+1}. ${q.d}</div>`;
+    q.p.forEach((t,j)=>{ const b=document.createElement('button'); b.className='pa'; b.textContent=String.fromCharCode(65+j)+'. '+t;
+      b.onclick=()=>{ d.querySelectorAll('.pa').forEach((x,m)=>{ x.disabled=true; if(m===q.a) x.classList.add('dung'); });
+        if(j!==q.a) b.classList.add('sai'); else diem++;
+        daLam++; capNhatDiem();
+        d.insertAdjacentHTML('beforeend',`<div class="gt">${j===q.a?'✔️ Đúng rồi! ':'✖️ Đáp án đúng: '+String.fromCharCode(65+q.a)+'. '}${q.g}</div>`); };
+      d.appendChild(b); });
+    k.appendChild(d);
+  });
+}
+taoTracNghiem();
+
+function saoChep(){
+  const t=document.getElementById('vd').value.trim(); const o=document.getElementById('saochep');
+  if(!t){ o.style.color='var(--do)'; o.textContent='Em chưa viết câu trả lời.'; return; }
+  const xong=()=>{ o.style.color='var(--xanh)'; o.textContent='Đã sao chép, em dán vào Zalo hoặc vở để nộp cho thầy.'; };
+  try { navigator.clipboard.writeText(t).then(xong, ()=>{ document.getElementById('vd').select(); document.execCommand('copy'); xong(); }); }
+  catch(e){ document.getElementById('vd').select(); document.execCommand('copy'); xong(); }
+}
+</script>
+</body>
+</html>

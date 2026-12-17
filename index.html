@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài giảng Công nghệ 11 – Công nghệ cơ khí</title>
+<meta name="claude:search" content="Mục lục bài giảng tương tác môn Công nghệ 11 phần Công nghệ cơ khí, sách Kết nối tri thức. Học sinh chọn chương, bấm tên bài để vào học. Có ô tìm kiếm bài và nhãn bài đã sẵn sàng hoặc sắp có.">
+<style>
+  :root { --chinh:#0d47a1; --phu2:#1976d2; --nen:#f3f6fa; --chu:#1f2933; --mo:#62707f; --vien:#e3e9f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--nen); color:var(--chu); line-height:1.5; }
+  header { background:linear-gradient(135deg,var(--chinh),var(--phu2)); color:#fff; padding:30px 16px 26px; text-align:center; }
+  header h1 { margin:0 0 4px; font-size:1.55rem; letter-spacing:.3px; }
+  header .sach { margin:0 0 10px; opacity:.92; }
+  header .gv { display:inline-block; background:rgba(255,255,255,.16); padding:4px 12px; border-radius:20px; font-size:.9rem; }
+  main { max-width:880px; margin:0 auto; padding:16px; }
+  .tim { width:100%; padding:12px 14px; font-size:1rem; border:1px solid #cfd8e3; border-radius:10px; margin:6px 0 16px; background:#fff; }
+  .hk { margin:22px 4px 8px; font-size:.85rem; font-weight:700; color:var(--mo); text-transform:uppercase; letter-spacing:1px; }
+  details { background:#fff; border-radius:12px; margin-bottom:10px; box-shadow:0 1px 3px rgba(0,0,0,.07); overflow:hidden; }
+  summary { cursor:pointer; padding:14px 16px; font-weight:600; list-style:none; display:flex; gap:10px; align-items:center; }
+  summary::-webkit-details-marker { display:none; }
+  summary .so { flex:none; width:30px; height:30px; border-radius:8px; background:#e8f0fb; color:var(--chinh); display:grid; place-items:center; font-weight:700; }
+  summary .ten { flex:1; }
+  summary .dem { font-size:.8rem; color:var(--mo); font-weight:500; }
+  ul { list-style:none; margin:0; padding:0 0 6px; }
+  li > a, li > span { display:flex; justify-content:space-between; gap:8px; padding:11px 16px 11px 56px; border-top:1px solid var(--vien); text-decoration:none; color:var(--chu); }
+  li a:hover { background:#eaf2fd; color:var(--chinh); }
+  li a .nhan { flex:none; font-size:.75rem; background:#e3f6e8; color:#1b7a3a; padding:2px 8px; border-radius:10px; align-self:center; }
+  li > span { color:#9aa5b1; }
+  li > span .nhan { flex:none; font-size:.75rem; align-self:center; }
+  li.ontap > a, li.ontap > span { font-style:italic; }
+  footer { text-align:center; color:var(--mo); font-size:.85rem; padding:18px 16px 32px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BÀI GIẢNG CÔNG NGHỆ 11</h1>
+  <p class="sach">Công nghệ cơ khí · Kết nối tri thức với cuộc sống</p>
+  <span class="gv">THPT Lệ Thủy · GV Nguyễn Mạnh Tùng</span>
+</header>
+
+<main>
+  <input class="tim" id="tim" type="search" placeholder="🔍 Tìm bài: ví dụ “động cơ”, “bài 12”, “vật liệu”...">
+  <div id="danhsach"></div>
+</main>
+
+<footer>Bấm vào tên chương để mở danh sách bài, bấm tên bài để vào học.<br>Bài có nhãn “Học ngay” đã sẵn sàng.</footer>
+
+<script>
+/* =====================================================================
+   PHẦN THẦY SỬA KHI CÓ BÀI MỚI
+   - Bài đã có file: điền đường dẫn vào file, ví dụ "chuong1/bai2.html"
+   - Bài chưa có: để file: ""  → hiện "Sắp có", học sinh không bấm được
+   ===================================================================== */
+const MUC_LUC = [
+  { hk: "Học kì I", chuong: "Chương I. Giới thiệu chung về cơ khí chế tạo", bai: [
+    { ten: "Bài 1. Khái quát về cơ khí chế tạo", file: "chuong1/bai1.html" },
+    { ten: "Bài 2. Ngành nghề trong lĩnh vực cơ khí chế tạo", file: "" },
+    { ten: "Ôn tập Chương I", file: "", ontap: true }
+  ]},
+  { hk: "Học kì I", chuong: "Chương II. Vật liệu cơ khí", bai: [
+    { ten: "Bài 3. Tổng quan về vật liệu cơ khí", file: "" },
+    { ten: "Bài 4. Vật liệu kim loại và hợp kim", file: "" },
+    { ten: "Bài 5. Vật liệu phi kim loại", file: "" },
+    { ten: "Bài 6. Vật liệu mới", file: "" },
+    { ten: "Ôn tập Chương II", file: "", ontap: true }
+  ]},
+  { hk: "Học kì I", chuong: "Chương III. Các phương pháp gia công cơ khí", bai: [
+    { ten: "Bài 7. Khái quát về gia công cơ khí", file: "" },
+    { ten: "Bài 8. Một số phương pháp gia công cơ khí", file: "" },
+    { ten: "Bài 9. Quy trình công nghệ gia công chi tiết", file: "" },
+    { ten: "Bài 10. Dự án: Chế tạo sản phẩm bằng phương pháp gia công cắt gọt", file: "" },
+    { ten: "Ôn tập Chương III", file: "", ontap: true }
+  ]},
+  { hk: "Học kì I", chuong: "Chương IV. Sản xuất cơ khí", bai: [
+    { ten: "Bài 11. Quá trình sản xuất cơ khí", file: "" },
+    { ten: "Bài 12. Dây chuyền sản xuất tự động với sự tham gia của robot", file: "" },
+    { ten: "Bài 13. Tự động hoá quá trình sản xuất dưới tác động của cách mạng công nghiệp lần thứ tư", file: "" },
+    { ten: "Bài 14. An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí", file: "" },
+    { ten: "Ôn tập Chương IV", file: "", ontap: true }
+  ]},
+  { hk: "Học kì II", chuong: "Chương V. Giới thiệu chung về cơ khí động lực", bai: [
+    { ten: "Bài 15. Khái quát về cơ khí động lực", file: "" },
+    { ten: "Bài 16. Ngành nghề trong lĩnh vực cơ khí động lực", file: "" },
+    { ten: "Ôn tập Chương V", file: "", ontap: true }
+  ]},
+  { hk: "Học kì II", chuong: "Chương VI. Động cơ đốt trong", bai: [
+    { ten: "Bài 17. Khái quát về động cơ đốt trong", file: "" },
+    { ten: "Bài 18. Nguyên lí làm việc của động cơ đốt trong", file: "" },
+    { ten: "Bài 19. Các cơ cấu trong động cơ đốt trong", file: "" },
+    { ten: "Bài 20. Các hệ thống trong động cơ đốt trong", file: "" },
+    { ten: "Ôn tập Chương VI", file: "", ontap: true }
+  ]},
+  { hk: "Học kì II", chuong: "Chương VII. Ô tô", bai: [
+    { ten: "Bài 21. Khái quát chung về ô tô", file: "" },
+    { ten: "Bài 22. Hệ thống truyền lực", file: "" },
+    { ten: "Bài 23. Bánh xe và hệ thống treo", file: "" },
+    { ten: "Bài 24. Hệ thống lái", file: "" },
+    { ten: "Bài 25. Hệ thống phanh và an toàn khi tham gia giao thông", file: "" },
+    { ten: "Ôn tập Chương VII", file: "", ontap: true }
+  ]}
+];
+/* ===================== HẾT PHẦN CẦN SỬA ===================== */
+
+const khung = document.getElementById("danhsach");
+const LA_MA = ["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+function boDau(s){ return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase(); }
+
+function ve(tuKhoa = "") {
+  const k = boDau(tuKhoa.trim());
+  khung.innerHTML = "";
+  let hkTruoc = "";
+  MUC_LUC.forEach((c, i) => {
+    const loc = c.bai.filter(b => !k || boDau(b.ten).includes(k) || boDau(c.chuong).includes(k));
+    if (!loc.length) return;
+    if (c.hk !== hkTruoc) {
+      const h = document.createElement("div"); h.className = "hk"; h.textContent = c.hk;
+      khung.appendChild(h); hkTruoc = c.hk;
+    }
+    const soCo = c.bai.filter(b => b.file).length;
+    const d = document.createElement("details");
+    if (k || soCo) d.open = true;
+    const tenChuong = c.chuong.replace(/^Chương [IVX]+\.\s*/, "");
+    d.innerHTML =
+      `<summary><span class="so">${LA_MA[i]}</span><span class="ten">${tenChuong}</span>` +
+      `<span class="dem">${soCo}/${c.bai.length}</span></summary><ul>` +
+      loc.map(b => `<li class="${b.ontap ? "ontap" : ""}">` + (b.file
+        ? `<a href="${b.file}"><span>${b.ten}</span><span class="nhan">Học ngay</span></a>`
+        : `<span><span>${b.ten}</span><span class="nhan">Sắp có</span></span>`) + `</li>`).join("") +
+      `</ul>`;
+    khung.appendChild(d);
+  });
+  if (!khung.children.length) khung.innerHTML = "<p>Không tìm thấy bài phù hợp.</p>";
+}
+document.getElementById("tim").addEventListener("input", e => ve(e.target.value));
+ve();
+</script>
+</body>
+</html>
